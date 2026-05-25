@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importar Inventario</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .caja { border: 2px dashed #ccc; padding: 20px; text-align: center; border-radius: 10px; margin-top: 20px; }
+        button { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 15px;}
+    </style>
+</head>
+<body>
+    <h2>Subir Lista de Productos</h2>
+    <p>Tu archivo de Excel debe tener exactamente estas 3 columnas en la primera fila: <b>Nombre</b>, <b>Precio</b> y <b>Stock</b>.</p>
+    
+    <div class="caja">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="archivo" accept=".xlsx, .xls" required>
+            <br>
+            <button type="submit">Subir Excel y Crear Productos</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Talabartería</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 30px; text-align: center; }
+        .panel { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { color: #5d4037; margin-bottom: 25px; }
+        .menu-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .btn-menu { padding: 15px; font-size: 1rem; font-weight: bold; color: white; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-nuevo { background-color: #5d4037; }
+        .btn-qrs { background-color: #8d6e63; }
+        .btn-historial { background-color: #0288d1; }
+        .btn-importar { background-color: #7b1fa2; }
+        .btn-backup { background-color: #2e7d32; grid-column: span 2; } /* Ocupa las dos columnas */
+        .btn-menu:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <div class="panel">
+        <h1>Sistema de Control - Talabartería</h1>
+        
+        <div class="menu-botones">
+            <a href="/admin/nuevo" class="btn-menu btn-nuevo">➕ Añadir Producto</a>
+            <a href="/admin/qrs" class="btn-menu btn-qrs">🖨️ Ver y Imprimir QRs</a>
+            <a href="/admin/historial" class="btn-menu btn-historial">📜 Ver Historial de Productos</a>
+            <a href="/admin/importar" class="btn-menu btn-importar">📥 Subir Lista de Productos (Excel)</a>
+            <a href="/admin/exportar" class="btn-menu btn-backup">🛡️ Descargar Copia de Seguridad (Excel)</a>
+        </div>
+        
+        <p style="color: #666; font-size: 0.9rem;">MVP v1.0.0 - Entorno Local de Desarrollo</p>
+    </div>
+
+</body>
+</html>

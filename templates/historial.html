@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Productos - Talabartería</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; color: #333; }
+        .contenedor-historial { background: white; max-width: 800px; margin: 20px auto; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; color: #5d4037; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #5d4037; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        
+        /* Estilos visuales para auditoría rápida */
+        .badge { padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 0.85rem; }
+        .badge-entrada { background-color: #e8f5e9; color: #2e7d32; }
+        .badge-salida { background-color: #ffebee; color: #c62828; }
+        
+        .enlace-volver { display: inline-block; margin-bottom: 15px; color: #8d6e63; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-historial">
+        <a href="/" class="enlace-volver">⬅️ Volver al Panel Principal</a>
+        <h2>Historial de Productos</h2>
+        <p>Registro en tiempo real de todas las altas, bajas y ventas realizadas desde el dispositivo móvil.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha y Hora</th>
+                    <th>Producto</th>
+                    <th>Acción</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in movimientos %}
+                <tr>
+                    <td>{{ m.fecha.strftime('%d/%m/%Y - %I:%M %p') }}</td>
+                    <td>{{ m.producto.nombre }}</td>
+                    <td>
+                        {% if m.tipo == 'ENTRADA' %}
+                        <span class="badge badge-entrada">📈 ENTRADA</span>
+                        {% else %}
+                        <span class="badge badge-salida">📉 SALIDA</span>
+                        {% endif %}
+                    </td>
+                    <td><b>{{ m.cantidad }}</b> unidad(es)</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="text-align: center; color: #888;">No se ha registrado ningún movimiento de stock todavía.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

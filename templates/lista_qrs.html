@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Códigos QR - Talabartería</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #ccc; border-radius: 10px; padding: 15px; text-align: center; }
+        .card img { max-width: 100%; height: auto; }
+        .precio { color: #4CAF50; font-weight: bold; }
+        .stock { color: #888; font-size: 0.9em; }
+        .imprimir-btn { background-color: #008CBA; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+        @media print {
+            /* Ocultamos el botón de imprimir cuando se manda a la impresora */
+            .imprimir-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <h2>Códigos QR para Impresión</h2>
+    <button class="imprimir-btn" onclick="window.print()">Imprimir Etiquetas</button>
+    
+    <div class="grid">
+        {% for producto in productos %}
+        <div class="card">
+            <h3>{{ producto.nombre }}</h3>
+            <a href="{{ url_for('vista_producto_movil', codigo_uuid=producto.codigo_uuid) }}" target="_blank" title="Clic para ver la vista móvil">
+                <img src="{{ url_for('generar_imagen_qr', codigo_uuid=producto.codigo_uuid) }}?v=1" alt="QR de {{ producto.nombre }}">
+            </a>
+            <p class="precio">${{ "{:,.0f}".format(producto.precio).replace(',', '.') }} COP</p>
+            <p class="stock">Stock: {{ producto.stock }}</p>
+        </div>
+        {% else %}
+        <p>No hay productos registrados aún. Primero debes ir a /admin/importar y subir un archivo de Excel.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
