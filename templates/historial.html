@@ -6,27 +6,39 @@
     <title>Historial de Productos - Talabartería</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; color: #333; }
-        .contenedor-historial { background: white; max-width: 800px; margin: 20px auto; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h2 { margin-top: 0; color: #5d4037; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
-        th { background-color: #5d4037; color: white; }
-        tr:hover { background-color: #f1f1f1; }
+        .contenedor-historial { background: white; max-width: 900px; margin: 30px auto; padding: 30px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border-top: 5px solid #5d4037; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f0f0f0; padding-bottom: 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        h2 { margin: 0; color: #2c3e50; font-size: 1.8rem; }
+        p.subtitle { color: #666; font-size: 1.05rem; margin-top: -10px; margin-bottom: 25px; line-height: 1.5; }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 10px; border: 1px solid #eaeaea; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        th, td { padding: 16px 15px; text-align: left; border-bottom: 1px solid #eaeaea; }
+        th { background-color: #f8f9fa; color: #444; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; border-bottom: 2px solid #ddd; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #fcfcfc; }
         
         /* Estilos visuales para auditoría rápida */
-        .badge { padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 0.85rem; }
-        .badge-entrada { background-color: #e8f5e9; color: #2e7d32; }
-        .badge-salida { background-color: #ffebee; color: #c62828; }
+        .badge { padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; display: inline-block; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .badge-entrada { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .badge-salida { background-color: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+        .badge-edicion { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .badge-eliminado { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
         
-        .enlace-volver { display: inline-block; margin-bottom: 15px; color: #8d6e63; text-decoration: none; font-weight: bold; }
+        .btn-volver { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #555; background-color: #f5f5f5; border: 1px solid #ccc; text-decoration: none; font-weight: bold; padding: 10px 20px; border-radius: 8px; transition: all 0.3s ease; font-size: 0.95rem; }
+        .btn-volver:hover { background-color: #e0e0e0; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); color: #333; }
+        
+        /* Estilos para estado vacío */
+        .empty-table { text-align: center; color: #888; padding: 40px !important; font-size: 1.1rem; }
     </style>
 </head>
 <body>
 
     <div class="contenedor-historial">
-        <a href="/" class="enlace-volver">⬅️ Volver al Panel Principal</a>
-        <h2>Historial de Productos</h2>
-        <p>Registro en tiempo real de todas las altas, bajas y ventas realizadas desde el dispositivo móvil.</p>
+        <div class="header-top">
+            <h2>📜 Historial de Movimientos</h2>
+            <a href="/" class="btn-volver">🏠 Menú Principal</a>
+        </div>
+        <p class="subtitle">Registro en tiempo real de todas las altas, bajas y ventas realizadas desde el dispositivo móvil y la plataforma.</p>
         
         <table>
             <thead>
@@ -45,12 +57,20 @@
                     <td>
                         {% if m.tipo == 'ENTRADA' %}
                         <span class="badge badge-entrada">📈 ENTRADA</span>
-                        {% else %}
+                        {% elif m.tipo == 'SALIDA' %}
                         <span class="badge badge-salida">📉 SALIDA</span>
+                        {% elif m.tipo == 'EDICION' %}
+                        <span class="badge badge-edicion">✏️ EDICIÓN</span>
+                        {% elif m.tipo == 'ELIMINADO' %}
+                        <span class="badge badge-eliminado">🗑️ ELIMINADO</span>
                         {% endif %}
                     </td>
                     <td>
+                        {% if m.tipo in ['EDICION', 'ELIMINADO'] %}
+                        <b>-</b>
+                        {% else %}
                         <b>{{ m.cantidad }}</b> unidad(es)
+                        {% endif %}
                         {% if m.stock_resultante is not none %}
                         <br><small style="color: #666;">(Stock final: {{ m.stock_resultante }})</small>
                         {% endif %}
@@ -58,7 +78,7 @@
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="4" style="text-align: center; color: #888;">No se ha registrado ningún movimiento de stock todavía.</td>
+                    <td colspan="4" class="empty-table">No se ha registrado ningún movimiento de stock todavía.</td>
                 </tr>
                 {% endfor %}
             </tbody>

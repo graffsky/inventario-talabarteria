@@ -3,23 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Importar Inventario</title>
+    <title>Importar Inventario - Talabartería</title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
-        .caja { border: 2px dashed #ccc; padding: 20px; text-align: center; border-radius: 10px; margin-top: 20px; }
-        button { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 15px;}
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; color: #333; margin: 0; }
+        .formulario-caja { background: white; max-width: 500px; margin: 30px auto; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; color: #5d4037; border-bottom: 2px solid #d7ccc8; padding-bottom: 10px; }
+        .instrucciones { color: #666; line-height: 1.5; margin-bottom: 20px; font-size: 0.95rem; }
+        .caja-upload { border: 2px dashed #d7ccc8; padding: 30px 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; background-color: #fafafa; transition: border-color 0.3s ease; }
+        .caja-upload:hover { border-color: #5d4037; }
+        input[type="file"] { width: 100%; font-size: 1rem; color: #555; }
+        .btn-guardar { width: 100%; background-color: #4CAF50; color: white; border: none; padding: 14px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(76, 175, 80, 0.2); display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+        .btn-guardar:hover { background-color: #43a047; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4); }
+        .btn-volver { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 15px; color: #555; background-color: #f5f5f5; border: 1px solid #ccc; text-decoration: none; font-weight: bold; padding: 14px; border-radius: 8px; transition: all 0.3s ease; flex: 1; }
+        .btn-volver:hover { background-color: #e0e0e0; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); color: #333; }
+        .botones-nav { display: flex; gap: 10px; margin-top: 15px; }
     </style>
 </head>
 <body>
-    <h2>Subir Lista de Productos</h2>
-    <p>Tu archivo de Excel debe tener exactamente estas 3 columnas en la primera fila: <b>Nombre</b>, <b>Precio</b> y <b>Stock</b>.</p>
-    
-    <div class="caja">
+    <div class="formulario-caja">
+        <h2>Importar desde Excel</h2>
+        <p class="instrucciones">Tu archivo de Excel debe tener exactamente estas 3 columnas en la primera fila: <b>Nombre</b>, <b>Precio</b> y <b>Stock</b>.</p>
+        
         <form method="POST" enctype="multipart/form-data">
-            <input type="file" name="archivo" accept=".xlsx, .xls" required>
-            <br>
-            <button type="submit">Subir Excel y Crear Productos</button>
+            <div class="caja-upload">
+                <input type="file" name="archivo" accept=".xlsx, .xls" required>
+            </div>
+            
+            <button type="submit" class="btn-guardar">📤 Subir Excel y Crear Productos</button>
         </form>
+        
+        <div class="botones-nav">
+            <a href="/" class="btn-volver">🏠 Menú Principal</a>
+            <a href="/admin/qrs" class="btn-volver">⬅️ Catálogo</a>
+        </div>
     </div>
 </body>
 </html>

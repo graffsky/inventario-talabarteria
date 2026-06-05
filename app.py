@@ -248,6 +248,64 @@ def nuevo_producto():
         return f"Hubo un error al guardar el producto: {str(e)}", 500
 
 # ==========================================
+# EDICIÓN DE PRODUCTOS
+# ==========================================
+
+@app.route('/admin/editar/<codigo_uuid>', methods=['GET', 'POST'])
+def editar_producto(codigo_uuid):
+    producto = Producto.query.filter_by(codigo_uuid=codigo_uuid, activo=True).first_or_404()
+    
+    if request.method == 'GET':
+        return render_template('editar.html', producto=producto)
+        
+    try:
+        producto.nombre = request.form.get('nombre')
+        producto.precio = float(request.form.get('precio'))
+        producto.stock = int(request.form.get('stock'))
+        
+        if 'imagen' in request.files:
+            file = request.files['imagen']
+            if file and file.filename != '':
+                ext = file.filename.rsplit('.', 1)[-1].lower()
+                filename = secure_filename(f"{uuid.uuid4().hex[:8]}.{ext}")
+                filepath = os.path.join('static', 'img', 'productos', filename)
+                try:
+                    img = Image.open(file)
+                    if img.mode in ("RGBA", "P"):
+                        img = img.convert("RGB")
+                    max_width = 500
+                    if img.width > max_width:
+                        ratio = max_width / float(img.width)
+                        new_height = int((float(img.height) * float(ratio)))
+                        img = img.resize((max_width, new_height), Image.Resampling.LANCZOS)
+                    img.save(filepath, optimize=True, quality=85)
+                    producto.imagen = filename
+                except Exception as e:
+                    print("Error procesando imagen:", e)
+                    
+        movimiento = Movimiento(producto_id=producto.id, tipo='EDICION', cantidad=0, stock_resultante=producto.stock)
+        db.session.add(movimiento)
+        db.session.commit()
+        return redirect(url_for('ver_todos_los_qrs'))
+        
+    except Exception as e:
+        db.session.rollback()
+        return f"Hubo un error al actualizar el producto: {str(e)}", 500
+
+@app.route('/admin/eliminar/<codigo_uuid>', methods=['POST'])
+def eliminar_producto(codigo_uuid):
+    producto = Producto.query.filter_by(codigo_uuid=codigo_uuid, activo=True).first_or_404()
+    try:
+        producto.activo = False
+        movimiento = Movimiento(producto_id=producto.id, tipo='ELIMINADO', cantidad=0, stock_resultante=producto.stock)
+        db.session.add(movimiento)
+        db.session.commit()
+        return redirect(url_for('ver_todos_los_qrs'))
+    except Exception as e:
+        db.session.rollback()
+        return f"Hubo un error al eliminar el producto: {str(e)}", 500
+
+# ==========================================
 # VISOR DE HISTORIAL (AUDITORÍA)
 # ==========================================
 

@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Administración - Talabartería</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 30px; text-align: center; }
-        .panel { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        h1 { color: #5d4037; margin-bottom: 25px; }
-        .menu-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
-        .btn-menu { padding: 15px; font-size: 1rem; font-weight: bold; color: white; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .btn-nuevo { background-color: #5d4037; }
-        .btn-qrs { background-color: #8d6e63; }
-        .btn-historial { background-color: #0288d1; }
-        .btn-importar { background-color: #7b1fa2; }
-        .btn-backup { background-color: #2e7d32; grid-column: span 2; } /* Ocupa las dos columnas */
-        .btn-menu:hover { opacity: 0.9; }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 30px; text-align: center; margin: 0; }
+        .panel { max-width: 650px; margin: 20px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); border-top: 5px solid #5d4037; }
+        h1 { color: #5d4037; margin-top: 0; margin-bottom: 30px; font-size: 2.2rem; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px; }
+        .menu-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .btn-menu { padding: 18px; font-size: 1.1rem; font-weight: bold; color: white; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s ease; }
+        
+        .btn-nuevo { background-color: #5d4037; box-shadow: 0 4px 6px rgba(93, 64, 55, 0.2); }
+        .btn-nuevo:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(93, 64, 55, 0.4); background-color: #4e342e; }
+        
+        .btn-qrs { background-color: #008CBA; box-shadow: 0 4px 6px rgba(0, 140, 186, 0.2); }
+        .btn-qrs:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0, 140, 186, 0.4); background-color: #007B9E; }
+        
+        .btn-historial { background-color: #0288d1; box-shadow: 0 4px 6px rgba(2, 136, 209, 0.2); }
+        .btn-historial:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(2, 136, 209, 0.4); background-color: #0277bd; }
+        
+        .btn-importar { background-color: #7b1fa2; box-shadow: 0 4px 6px rgba(123, 31, 162, 0.2); }
+        .btn-importar:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(123, 31, 162, 0.4); background-color: #6a1b9a; }
+        
+        .btn-backup { background-color: #2e7d32; grid-column: span 2; box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2); padding: 20px; font-size: 1.2rem; } 
+        .btn-backup:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(46, 125, 50, 0.4); background-color: #1b5e20; }
     </style>
 </head>
 <body>
@@ -24,11 +33,11 @@
         <h1>Sistema de Control - Talabartería</h1>
         
         <div class="menu-botones">
-            <a href="/admin/nuevo" class="btn-menu btn-nuevo">➕ Añadir Producto</a>
-            <a href="/admin/qrs" class="btn-menu btn-qrs">🖨️ Ver y Imprimir QRs</a>
-            <a href="/admin/historial" class="btn-menu btn-historial">📜 Ver Historial de Productos</a>
-            <a href="/admin/importar" class="btn-menu btn-importar">📥 Subir Lista de Productos (Excel)</a>
-            <a href="/admin/exportar" class="btn-menu btn-backup">🛡️ Descargar Copia de Seguridad (Excel)</a>
+            <a href="/admin/nuevo" class="btn-menu btn-nuevo">➕ Registrar Producto</a>
+            <a href="/admin/qrs" class="btn-menu btn-qrs">🖨️ Catálogo de Etiquetas QR</a>
+            <a href="/admin/historial" class="btn-menu btn-historial">📜 Historial de Movimientos</a>
+            <a href="/admin/importar" class="btn-menu btn-importar">📥 Importar desde Excel</a>
+            <a href="/admin/exportar" class="btn-menu btn-backup">🛡️ Generar Copia de Seguridad</a>
         </div>
         
         <p style="color: #666; font-size: 0.9rem;">MVP v1.0.0 - Entorno Local de Desarrollo</p>
