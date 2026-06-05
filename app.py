@@ -8,6 +8,7 @@ import uuid
 import pandas as pd
 import os
 from werkzeug.utils import secure_filename
+from PIL import Image
 
 app = Flask(__name__)
 
@@ -26,6 +27,8 @@ class Producto(db.Model):
     # Usaremos Float para manejar los precios en COP sin problemas
     precio = db.Column(db.Float, nullable=False) 
     stock = db.Column(db.Integer, default=0)
+    # Imagen del producto optimizada
+    imagen = db.Column(db.String(255), default='default.png')
     # Genera un código único al azar para el QR
     codigo_uuid = db.Column(db.String(36), unique=True, nullable=False, default=lambda: str(uuid.uuid4()))
     # Nuestro salvavidas: el borrado lógico
@@ -38,6 +41,7 @@ class Movimiento(db.Model):
     producto = db.relationship('Producto', backref='movimientos')
     tipo = db.Column(db.String(10), nullable=False) # 'ENTRADA' o 'SALIDA'
     cantidad = db.Column(db.Integer, nullable=False)
+    stock_resultante = db.Column(db.Integer, nullable=True)
     fecha = db.Column(db.DateTime, default=datetime.now)
 
 # ==========================================
@@ -110,8 +114,8 @@ def importar_excel():
 @app.route('/qr/<codigo_uuid>')
 def generar_imagen_qr(codigo_uuid):
     # Esta es la URL a la que irá el celular cuando escanee el QR. 
-    # Apuntamos a la IP local (192.168.0.9) para que los celulares de la red puedan entrar
-    enlace_producto = f"http://192.168.0.9:5000/producto/{codigo_uuid}"
+    # Usamos request.host_url para que tome automáticamente la IP actual (sin importar la red)
+    enlace_producto = f"{request.host_url}producto/{codigo_uuid}"
     
     # Configuramos el diseño del QR
     qr = qrcode.QRCode(
@@ -162,11 +166,11 @@ def actualizar_stock(codigo_uuid):
     
     if accion == 'sumar':
         producto.stock += 1
-        movimiento = Movimiento(producto_id=producto.id, tipo='ENTRADA', cantidad=1)
+        movimiento = Movimiento(producto_id=producto.id, tipo='ENTRADA', cantidad=1, stock_resultante=producto.stock)
     elif accion == 'restar':
         if producto.stock > 0:
             producto.stock -= 1
-            movimiento = Movimiento(producto_id=producto.id, tipo='SALIDA', cantidad=1)
+            movimiento = Movimiento(producto_id=producto.id, tipo='SALIDA', cantidad=1, stock_resultante=producto.stock)
         else:
             return jsonify({"error": "El stock no puede ser negativo"}), 400
     else:
@@ -198,11 +202,38 @@ def nuevo_producto():
         if not nombre_form or precio_form < 0 or stock_form < 0:
             return "Datos inválidos. Revisa el precio o el stock.", 400
             
+        # Manejo de la imagen
+        imagen_filename = 'default.png'
+        if 'imagen' in request.files:
+            file = request.files['imagen']
+            if file and file.filename != '':
+                ext = file.filename.rsplit('.', 1)[-1].lower()
+                filename = secure_filename(f"{uuid.uuid4().hex[:8]}.{ext}")
+                filepath = os.path.join('static', 'img', 'productos', filename)
+                
+                try:
+                    img = Image.open(file)
+                    if img.mode in ("RGBA", "P"):
+                        img = img.convert("RGB")
+                    
+                    max_width = 500
+                    if img.width > max_width:
+                        ratio = max_width / float(img.width)
+                        new_height = int((float(img.height) * float(ratio)))
+                        img = img.resize((max_width, new_height), Image.Resampling.LANCZOS)
+                    
+                    img.save(filepath, optimize=True, quality=85)
+                    imagen_filename = filename
+                except Exception as e:
+                    print("Error procesando imagen:", e)
+                    pass
+            
         # Creamos el nuevo producto (el UUID se genera automáticamente)
         nuevo = Producto(
             nombre=nombre_form,
             precio=precio_form,
-            stock=stock_form
+            stock=stock_form,
+            imagen=imagen_filename
         )
         
         db.session.add(nuevo)

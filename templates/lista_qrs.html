@@ -26,6 +26,8 @@
         {% for producto in productos %}
         <div class="card">
             <h3>{{ producto.nombre }}</h3>
+            <img src="{{ url_for('static', filename='img/productos/' + producto.imagen) }}" alt="{{ producto.nombre }}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+            <br>
             <a href="{{ url_for('vista_producto_movil', codigo_uuid=producto.codigo_uuid) }}" target="_blank" title="Clic para ver la vista móvil">
                 <img src="{{ url_for('generar_imagen_qr', codigo_uuid=producto.codigo_uuid) }}?v=1" alt="QR de {{ producto.nombre }}">
             </a>

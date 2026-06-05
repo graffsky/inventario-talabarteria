@@ -49,7 +49,12 @@
                         <span class="badge badge-salida">📉 SALIDA</span>
                         {% endif %}
                     </td>
-                    <td><b>{{ m.cantidad }}</b> unidad(es)</td>
+                    <td>
+                        <b>{{ m.cantidad }}</b> unidad(es)
+                        {% if m.stock_resultante is not none %}
+                        <br><small style="color: #666;">(Stock final: {{ m.stock_resultante }})</small>
+                        {% endif %}
+                    </td>
                 </tr>
                 {% else %}
                 <tr>

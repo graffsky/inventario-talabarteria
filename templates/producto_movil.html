@@ -45,6 +45,7 @@
 
     <div class="contenedor">
         <h1>{{ producto.nombre }}</h1>
+        <img src="{{ url_for('static', filename='img/productos/' + producto.imagen) }}" alt="{{ producto.nombre }}" style="max-width: 100%; height: auto; border-radius: 10px; margin-top: 10px; max-height: 250px; object-fit: contain;">
         <div class="precio">${{ "{:,.0f}".format(producto.precio).replace(',', '.') }}</div>
         
         <div class="stock-box">
