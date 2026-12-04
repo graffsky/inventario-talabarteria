@@ -20,9 +20,14 @@
         .precio { color: #4CAF50; font-weight: bold; font-size: 1.15em; margin-top: 15px; }
         .stock { color: #888; font-size: 0.95em; background-color: #f5f5f5; display: inline-block; padding: 4px 12px; border-radius: 20px; margin-top: 5px; border: 1px solid #eee; }
         @media print {
-            /* Ocultamos el botón de imprimir cuando se manda a la impresora */
-            .imprimir-btn { display: none; }
+            /* Ocultamos el botón de imprimir y el buscador cuando se manda a la impresora */
+            .imprimir-btn, .search-container { display: none; }
         }
+        .search-container { position: relative; flex: 1; max-width: 350px; min-width: 220px; }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1rem; color: #888; pointer-events: none; }
+        .search-input { width: 100%; padding: 11px 16px 11px 40px; border: 1px solid #d0d0d0; border-radius: 8px; font-size: 1rem; outline: none; transition: all 0.3s ease; box-sizing: border-box; background-color: #fff; }
+        .search-input:focus { border-color: #5d4037; box-shadow: 0 0 0 3px rgba(93, 64, 55, 0.12); }
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #666; font-size: 1.1rem; display: none; }
         
         /* Estilos para cuando no hay productos */
         .empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; background-color: #fff; border-radius: 12px; border: 2px dashed #d0d0d0; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
@@ -44,6 +49,10 @@
 <body>
     <div class="header-container">
         <h2>Catálogo de Etiquetas QR</h2>
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="buscador" class="search-input" placeholder="Buscar producto..." autocomplete="off">
+        </div>
         <div style="display: flex; gap: 10px;">
             <a href="/" class="btn-volver">🏠 Menú Principal</a>
             <button class="btn-secundario imprimir-btn" onclick="window.print()">🖨️ Imprimir Etiquetas</button>
@@ -77,6 +86,35 @@
             </div>
         </div>
         {% endfor %}
+        <div id="sin-resultados" class="no-results">
+            🔍 No se encontraron productos que coincidan con tu búsqueda.
+        </div>
     </div>
+    <script>
+        const buscador = document.getElementById('buscador');
+        const tarjetas = document.querySelectorAll('.grid .card');
+        const sinResultados = document.getElementById('sin-resultados');
+
+        const normalizar = (texto) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        if (buscador) {
+            buscador.addEventListener('input', () => {
+                const filtro = normalizar(buscador.value.trim());
+                let visibles = 0;
+
+                tarjetas.forEach((tarjeta) => {
+                    const nombreEl = tarjeta.querySelector('h3');
+                    const nombre = nombreEl ? normalizar(nombreEl.textContent) : '';
+                    const coincide = nombre.includes(filtro);
+                    tarjeta.style.display = coincide ? '' : 'none';
+                    if (coincide) visibles++;
+                });
+
+                if (sinResultados && tarjetas.length > 0) {
+                    sinResultados.style.display = visibles === 0 ? 'block' : 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
